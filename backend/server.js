@@ -9,11 +9,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Database Connection
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.log(err));
+// Connection Middleware
+app.use(async (req, res, next) => {
+  if (mongoose.connection.readyState === 0) {
+    try {
+      await mongoose.connect(process.env.MONGO_URI);
+      console.log("MongoDB connected");
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  next();
+});
 
 // Schema & Model
 const transactionSchema = new mongoose.Schema({
