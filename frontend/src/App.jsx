@@ -7,8 +7,10 @@ import AddTransaction from "./components/AddTransaction";
 function App() {
   const [transactions, setTransactions] = useState([]);
 
-  // Base URL for backend (adjust if your port is different)
+  // Base URL for backend
+  // Base URL for backend
   const API_URL = "http://localhost:5000/api/transactions";
+  // const API_URL = "https://expense-tracker-xi-beryl.vercel.app/api/transactions";
 
   const fetchTransactions = async () => {
     try {
